@@ -57,6 +57,16 @@ h2.script{font-size:34px;margin:4px 0}
 .door.done span{font-size:27px}
 .modal img.ham{display:block;width:150px;margin:0 auto;animation:pulse 1.8s infinite}
 .cdn{text-align:center;color:var(--lil);font-weight:700;margin:-6px 0 14px;font-variant-numeric:tabular-nums}
+.hw{position:relative;width:150px;margin:6px auto;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.h2img{display:block;width:100%;pointer-events:none}
+.shh{position:absolute;right:-30px;top:2px;font-size:30px;opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
+.shh.on{opacity:1;transform:scale(1)}
+.wob{animation:wob .4s}
+.jmp{animation:jmp .45s}
+@keyframes wob{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes jmp{40%{transform:translateY(-16px) scale(1.04)}}
+.bub{position:relative;background:var(--lil2);border:2px solid var(--lil);border-radius:16px;font-weight:700;line-height:1.45;max-height:0;opacity:0;overflow:hidden;padding:0 14px;margin:0;border-width:0;transition:max-height .7s,opacity .7s,padding .7s,margin .7s}
+.bub.on{max-height:200px;opacity:1;padding:12px 14px;margin:10px 0;border-width:2px}
 .garl{text-align:center;font-size:18px;letter-spacing:2px;margin:-2px 0 8px}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .xs{margin-top:26px}
@@ -267,7 +277,21 @@ function flip(p){
   const o=el('div','ov');o.append(box);app.append(o);
   c.onclick=()=>{o.remove();if(!p){markOpen(1);render()}};
 }
-function view(n,p){
+function day2(p){
+  const m=el('div','modal'),w=el('div','hw'),im=el('img','h2img'),sh=el('span','shh','🤫');
+  im.src=HAM;im.alt='Hámster';im.draggable=false;w.append(im,sh);
+  const bub=el('div','bub','pssst… Piensa en cómo te hablaba antes de esta pantalla… ¿recuerdas mis notas? 🙈❤️‍🩹');
+  m.append(el('h3','','Día 2 de diciembre'),w,bub,el('p','','Hoy no hay rasca y gana, ni cupón, ni premio 🙈\nRevisa bien, no hay nada.\nVuelve mañana, cachorra ❤️‍🩹'));
+  const c=el('button','btn','Cerrar');m.append(c);const o=overlay(m);
+  let n=0;
+  const anim=cl=>{im.classList.remove('wob','jmp');void im.offsetWidth;im.classList.add(cl)};
+  w.onclick=()=>{
+    n++;
+    if(n===3){anim('jmp');sh.classList.add('on');setTimeout(()=>bub.classList.add('on'),700)}
+    else anim('wob')};
+  c.onclick=()=>{o.remove();if(!p){markOpen(2);render()}};
+}
+function view(n,p){if(n===2)return day2(p);
   const m=el('div','modal');m.append(el('div','big',EM[n-1]),el('h3','','Día '+label(n)+(n==13?' 💞':'')),el('p','',D.days[n]||(n==13?'Hoy es nuestro día especial 💞':'Hoy te regalo todo mi cariño. 💜')));
   const c=el('button','btn','Cerrar');m.append(c);const o=overlay(m);
   c.onclick=()=>{o.remove();if(!p){markOpen(n);render()}};
